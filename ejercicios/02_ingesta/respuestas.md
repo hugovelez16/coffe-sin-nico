@@ -28,17 +28,10 @@ id,fecha,cliente,importe
 #### 2. Código Python (`validar_csv.py`)
 
 ```python
-import io
 import pandas as pd
 
-csv_data = """id,fecha,cliente,importe
-1,2026-01-05,Ana Ruiz,45.00
-2,2026-01-06,Luis Vega,
-3,31-01-2026,Marta Soto,120.50
-4,2026-01-07,Ana Ruiz,abc"""
-
-# 1. Lectura como texto para no perder nada en la detección
-df = pd.read_csv(io.StringIO(csv_data), dtype=str)
+# 1. Lectura como texto desde el archivo para no perder nada en la deteccion
+df = pd.read_csv("ventas_ejercicio1.csv", dtype=str)
 
 def validar_fila(row):
     motivos_error = []
