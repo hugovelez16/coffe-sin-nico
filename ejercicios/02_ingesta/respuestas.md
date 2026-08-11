@@ -166,13 +166,13 @@ def fetch_posts_paginados(limit=20):
                 # Manejo de Rate Limiting (429)
                 if response.status_code == 429:
                     retry_after = int(response.headers.get("Retry-After", backoff_seconds))
-                    print(f"⚠️ 429 Too Many Requests. Esperando {retry_after}s...")
+                    print(f"[WARNING] 429 Too Many Requests. Esperando {retry_after}s...")
                     time.sleep(retry_after)
                     continue
                 
                 # Manejo de Error de Servidor (500, 502, 503)
                 if response.status_code >= 500:
-                    print(f"⚠️ Error {response.status_code}. Reintento {attempt+1}/{max_retries} en {backoff_seconds}s...")
+                    print(f"[WARNING] Error {response.status_code}. Reintento {attempt+1}/{max_retries} en {backoff_seconds}s...")
                     time.sleep(backoff_seconds)
                     backoff_seconds *= 2
                     continue
@@ -180,12 +180,12 @@ def fetch_posts_paginados(limit=20):
                 response.raise_for_status()
                 break
             except requests.RequestException as e:
-                print(f"❌ Error de red: {e}. Reintentando...")
+                print(f"[ERROR] Error de red: {e}. Reintentando...")
                 time.sleep(backoff_seconds)
                 backoff_seconds *= 2
         
         if response is None or response.status_code != 200:
-            print(f"❌ Imposible obtener datos para la página {page}")
+            print(f"[ERROR] Imposible obtener datos para la página {page}")
             break
             
         data = response.json()
@@ -193,7 +193,7 @@ def fetch_posts_paginados(limit=20):
             break
             
         all_posts.extend(data)
-        print(f"✅ Descargada página {page} ({len(data)} registros)")
+        print(f"[INFO] Descargada página {page} ({len(data)} registros)")
         page += 1
         
     return all_posts
@@ -207,7 +207,7 @@ def save_to_sqlite(posts):
                 VALUES (?, ?, ?, ?)
             """, (p['id'], p['userId'], p['title'], p['body']))
         conn.commit()
-    print(f"💾 Guardados {len(posts)} posts en SQLite.")
+    print(f"[INFO] Guardados {len(posts)} posts en SQLite.")
 
 if __name__ == "__main__":
     init_db()
@@ -351,7 +351,7 @@ def extract_and_validate():
         
         if missing_keys or extra_keys:
             logging.warning(
-                f"🚨 SCHEMA DRIFT detectado en post ID {item.get('id')}: "
+                f"[SCHEMA DRIFT] Detectado en post ID {item.get('id')}: "
                 f"Faltan={missing_keys}, Nuevas={extra_keys}"
             )
             
@@ -399,7 +399,7 @@ def load_idempotent(records):
                     updated_at = CURRENT_TIMESTAMP
             """, (r['id'], r['user_id'], r['title'], r['body'], r['raw_json'], r['schema_version']))
         conn.commit()
-    logging.info(f"✅ Ingesta finalizada con éxito: {len(records)} registros procesados.")
+    logging.info(f"[SUCCESS] Ingesta finalizada con éxito: {len(records)} registros procesados.")
 
 if __name__ == "__main__":
     setup_database()
