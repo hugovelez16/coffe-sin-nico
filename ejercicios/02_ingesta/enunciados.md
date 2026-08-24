@@ -1,4 +1,4 @@
-# 📥 Módulo 02: Ingesta de Datos
+# Módulo 02: Ingesta de Datos
 
 Si el modelado es decidir dónde va cada cosa, la ingesta es el arte de conseguir que los datos lleguen ahí sin que se pierdan, se dupliquen, o lleguen con un formato distinto al que esperabas un martes cualquiera a las 3 de la mañana.
 
@@ -11,7 +11,7 @@ Necesitarás Python con `pandas` y `requests` instalados, y una base de datos SQ
 
 ---
 
-## 📝 Ejercicio 1 — Extracción y validación básica de un CSV
+## Ejercicio 1 — Extracción y validación básica de un CSV
 
 Te dan un archivo CSV de ventas con esta pinta (puedes crearlo tú mismo con datos inventados, incluyendo algún error a propósito):
 
@@ -33,7 +33,7 @@ id,fecha,cliente,importe
 
 ---
 
-## 📝 Ejercicio 2 — Carga completa vs. carga incremental
+## Ejercicio 2 — Carga completa vs. carga incremental
 
 Tienes una tabla origen `pedidos` con una columna `updated_at` que se actualiza cada vez que se modifica una fila.
 
@@ -48,7 +48,7 @@ Tienes una tabla origen `pedidos` con una columna `updated_at` que se actualiza 
 
 ---
 
-## 📝 Ejercicio 3 — Consumir una API pública con paginación
+## Ejercicio 3 — Consumir una API pública con paginación
 
 Vamos a usar una API pública de pruebas: [JSONPlaceholder](https://jsonplaceholder.typicode.com/).
 
@@ -60,7 +60,7 @@ Vamos a usar una API pública de pruebas: [JSONPlaceholder](https://jsonplacehol
 
 ---
 
-## 📝 Ejercicio 4 — Duplicados e idempotencia
+## Ejercicio 4 — Duplicados e idempotencia
 
 Tu script de ingesta del Ejercicio 3 se ha ejecutado dos veces por error (por ejemplo, un reintento automático que no debería haber ocurrido).
 
@@ -75,7 +75,7 @@ Tu script de ingesta del Ejercicio 3 se ha ejecutado dos veces por error (por ej
 
 ---
 
-## 📝 Ejercicio 5 — Cambios de esquema en origen (schema drift)
+## Ejercicio 5 — Cambios de esquema en origen (schema drift)
 
 Llevas tres meses ingestando la API de pedidos y de repente, un día, el JSON que llega incluye un campo nuevo (`metodo_pago`) que antes no existía, y otro campo (`descuento`) ha dejado de aparecer en algunas respuestas.
 
@@ -87,7 +87,7 @@ Llevas tres meses ingestando la API de pedidos y de repente, un día, el JSON qu
 
 ---
 
-## 🏆 Reto final (opcional)
+## Reto final (opcional)
 
 Junta todo lo anterior en un único script:
 - Extrae de la API de JSONPlaceholder (Ejercicio 3).

@@ -1,8 +1,8 @@
-# 📥 Módulo 02: Ingesta de Datos — Enunciados y Respuestas
+# Módulo 02: Ingesta de Datos — Enunciados y Respuestas
 
 ---
 
-## 📝 Ejercicio 1 — Extracción y validación básica de un CSV
+## Ejercicio 1 — Extracción y validación básica de un CSV
 
 ### Enunciado
 Te dan un archivo CSV de ventas con problemas intencionales:
@@ -15,7 +15,7 @@ id,fecha,cliente,importe
 4,2026-01-07,Ana Ruiz,abc
 ```
 
-### 💡 Solución
+### Solución
 
 #### 1. Detección de anomalías y justificación de acciones
 - **Valores nulos (`importe` vacío en id 2):**
@@ -75,9 +75,9 @@ print(df_sospechosos)
 
 ---
 
-## 📝 Ejercicio 2 — Carga completa vs. carga incremental
+## Ejercicio 2 — Carga completa vs. carga incremental
 
-### 💡 Solución
+### Solución
 
 #### 1. Carga Full vs. Carga Incremental
 - **Carga Full:** Extrae y procesa la totalidad del conjunto de datos histórico en cada ejecución.
@@ -116,9 +116,9 @@ WHERE pipeline = 'ingesta_pedidos';
 
 ---
 
-## 📝 Ejercicio 3 — Consumir una API pública con paginación
+## Ejercicio 3 — Consumir una API pública con paginación
 
-### 💡 Solución
+### Solución
 
 #### Código Python con manejo de errores (500, 429) y persistencia en SQLite:
 
@@ -210,9 +210,9 @@ if __name__ == "__main__":
 
 ---
 
-## 📝 Ejercicio 4 — Duplicados e idempotencia
+## Ejercicio 4 — Duplicados e idempotencia
 
-### 💡 Solución
+### Solución
 
 #### 1. ¿Qué es la idempotencia?
 La **idempotencia** es la propiedad por la cual ejecutar una operación múltiples veces produce exactamente el mismo resultado y estado final que ejecutarla una sola vez ($f(f(x)) = f(x)$).
@@ -249,9 +249,9 @@ HAVING COUNT(*) > 1;
 
 ---
 
-## 📝 Ejercicio 5 — Cambios de esquema en origen (Schema Drift)
+## Ejercicio 5 — Cambios de esquema en origen (Schema Drift)
 
-### 💡 Solución
+### Solución
 
 #### 1. ¿Qué es el Schema Drift?
 Es la modificación no planificada, imprevista y heterogénea en la estructura de los datos de origen (nuevas columnas, columnas eliminadas, cambios de tipos de datos o nombres).
@@ -272,7 +272,7 @@ Es la modificación no planificada, imprevista y heterogénea en la estructura d
 
 ---
 
-## 🏆 Reto Final: Pipeline Robusto Integrado
+## Reto Final: Pipeline Robusto Integrado
 
 Script completo en Python (`pipeline_ingesta_robusto.py`):
 
