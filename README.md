@@ -1,10 +1,10 @@
-# ☕ Coffe sin Nico
+# Coffe sin Nico
 
 Repositorio dedicado a la resolución, práctica y documentación de los ejercicios y retos propuestos en las reuniones de **"Coffe sin nico"**.
 
 ---
 
-## 📁 Estructura del repositorio
+## Estructura del repositorio
 
 ```text
 .
@@ -20,7 +20,7 @@ Repositorio dedicado a la resolución, práctica y documentación de los ejercic
 
 ---
 
-## 📚 Módulos disponibles
+## Módulos disponibles
 
 | Módulo | Enunciados | Respuestas y Soluciones | Temas principales |
 | :--- | :--- | :--- | :--- |
@@ -29,5 +29,5 @@ Repositorio dedicado a la resolución, práctica y documentación de los ejercic
 
 ---
 
-## 🚀 Repositorio en GitHub
+## Repositorio en GitHub
 - Repositorio remoto: [hugovelez16/coffe-sin-nico](https://github.com/hugovelez16/coffe-sin-nico)
