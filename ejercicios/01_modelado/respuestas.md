@@ -1,13 +1,13 @@
-# 📐 Módulo 01: Modelado de Datos — Enunciados y Respuestas
+# Módulo 01: Modelado de Datos — Enunciados y Respuestas
 
 ---
 
-## 📝 Ejercicio 1 — Identificar entidades y relaciones
+## Ejercicio 1 — Identificar entidades y relaciones
 
 ### Enunciado
 > *"Una academia de idiomas tiene alumnos, que se matriculan en cursos. Cada curso lo imparte un profesor, y un profesor puede impartir varios cursos a la vez. Los alumnos pagan una matrícula por cada curso en el que se inscriben, y esa matrícula puede pagarse en una o varias cuotas."*
 
-### 💡 Solución
+### Solución
 
 #### 1. Entidades identificadas
 1. **Alumno**: Estudiante que se matricula en los cursos.
@@ -24,12 +24,12 @@
 - **Cuota_Pago**: `pago_id` (PK), `matricula_id` (FK), `numero_cuota`, `monto`, `fecha_vencimiento`, `fecha_pago`, `estado` (pendiente, pagado).
 
 #### 3. Relaciones y cardinalidad
-- **Profesor ➔ Curso**: Uno a Muchos ($1:N$). Un profesor puede impartir varios cursos; cada curso es impartido por un único profesor.
-- **Alumno ➔ Curso**: Muchos a Muchos ($M:N$). Un alumno puede inscribirse a varios cursos y en un curso hay varios alumnos.
-- **Matricula ➔ Cuota_Pago**: Uno a Muchos ($1:N$). Una matrícula puede tener una o varias cuotas asociadas.
+- **Profesor -> Curso**: Uno a Muchos ($1:N$). Un profesor puede impartir varios cursos; cada curso es impartido por un único profesor.
+- **Alumno -> Curso**: Muchos a Muchos ($M:N$). Un alumno puede inscribirse a varios cursos y en un curso hay varios alumnos.
+- **Matricula -> Cuota_Pago**: Uno a Muchos ($1:N$). Una matrícula puede tener una o varias cuotas asociadas.
 
 #### 4. Tabla intermedia / asociativa necesaria
-- La relación **Alumno ➔ Curso** es $M:N$.
+- La relación **Alumno -> Curso** es $M:N$.
 - Requiere la tabla intermedia **`matriculas`**, no solo para resolver la relación en bases de datos relacionales, sino porque la matrícula tiene atributos propios del negocio (fecha de inscripción, estado) y sirve de anclaje para los pagos/cuotas.
 
 ```mermaid
@@ -42,7 +42,7 @@ erDiagram
 
 ---
 
-## 📝 Ejercicio 2 — Normalización a 3FN
+## Ejercicio 2 — Normalización a 3FN
 
 ### Enunciado
 Te dan esta tabla plana, tal cual llega de un export de Excel de ventas:
@@ -53,7 +53,7 @@ Te dan esta tabla plana, tal cual llega de un export de Excel de ventas:
 | 1 | 2026-01-05 | Ana Ruiz | ana@mail.com | Ratón inalámbrico | Periféricos | 1 | 20.00 |
 | 2 | 2026-01-06 | Luis Vega | luis@mail.com | Monitor 24" | Pantallas | 1 | 150.00 |
 
-### 💡 Solución
+### Solución
 
 #### 1. Problemas de redundancia e integridad
 - **Redundancia:** Datos como el nombre y email del cliente, y la categoría del producto, se repiten en múltiples filas.
@@ -120,12 +120,12 @@ CREATE TABLE lineas_pedido (
 
 ---
 
-## 📝 Ejercicio 3 — De modelo relacional a esquema en estrella
+## Ejercicio 3 — De modelo relacional a esquema en estrella
 
 ### Enunciado
 Partiendo de las tablas normalizadas del Ejercicio 2, construir un modelo analítico para responder preguntas como *"¿Cuánto facturamos por categoría de producto y mes?"*.
 
-### 💡 Solución
+### Solución
 
 #### 1. Tabla de Hechos (`fact_ventas`)
 - **Granularidad**: Una fila por cada línea de producto vendida dentro de un pedido.
@@ -189,9 +189,9 @@ erDiagram
 
 ---
 
-## 📝 Ejercicio 4 — Claves naturales vs. claves subrogadas
+## Ejercicio 4 — Claves naturales vs. claves subrogadas
 
-### 💡 Solución
+### Solución
 
 #### 1. Diferencia
 - **Clave Natural:** Un identificador con significado propio de negocio en el mundo real o sistema transaccional (ej: `email`, `DNI`, `código SKU`).
@@ -210,9 +210,9 @@ erDiagram
 
 ---
 
-## 📝 Ejercicio 5 — Dimensiones cambiantes (SCD)
+## Ejercicio 5 — Dimensiones cambiantes (SCD)
 
-### 💡 Solución
+### Solución
 
 #### 1. ¿Qué es una SCD?
 Una **Slowly Changing Dimension (SCD)** es una dimensión cuyos atributos descriptivos cambian a lo largo del tiempo de forma no predecible ni con frecuencia fija (ej: la ciudad o dirección de un cliente).
@@ -243,15 +243,15 @@ CREATE TABLE dim_clientes (
 
 #### 4. Criterio de elección con ejemplos
 - **SCD Tipo 1:** Se usa cuando el cambio es una corrección de un error tipográfico o un dato donde el histórico carece de relevancia analítica.
-  - *Ejemplo:* Corregir la ortografía de un apellido (`Gonzales` ➔ `González`) o el teléfono de contacto.
+  - *Ejemplo:* Corregir la ortografía de un apellido (`Gonzales` -> `González`) o el teléfono de contacto.
 - **SCD Tipo 2:** Se usa cuando el cambio afecta directamente a la atribución analítica o métricas de negocio.
   - *Ejemplo:* Cambio de región geográfica del cliente o cambio del comercial asignado a una cuenta de ventas para atribución de comisiones.
 
 ---
 
-## 🏆 Reto Final: Modelo en estrella para la Academia de Idiomas
+## Reto Final: Modelo en estrella para la Academia de Idiomas
 
-### 💡 Solución
+### Solución
 
 #### Granularidad de la Fact Table
 - **Granularidad:** Una fila por cada evento de **matriculación** de un alumno en un curso.

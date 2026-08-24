@@ -1,4 +1,4 @@
-# 📐 Módulo 01: Modelado de Datos
+# Módulo 01: Modelado de Datos
 
 Bienvenidos al primer contacto serio con el modelado de datos. Si nunca habéis dibujado una tabla en un papel preguntándoos *"¿esto debería ser una columna o debería ser otra tabla?"*, hoy es vuestro día de suerte.
 
@@ -11,7 +11,7 @@ No hace falta ninguna herramienta específica: papel, un editor de texto, o algo
 
 ---
 
-## 📝 Ejercicio 1 — Identificar entidades y relaciones
+## Ejercicio 1 — Identificar entidades y relaciones
 
 Te dan el siguiente enunciado de negocio:
 
@@ -25,7 +25,7 @@ Te dan el siguiente enunciado de negocio:
 
 ---
 
-## 📝 Ejercicio 2 — Normalización a 3FN
+## Ejercicio 2 — Normalización a 3FN
 
 Te dan esta tabla plana, tal cual llega de un export de Excel de ventas:
 
@@ -46,7 +46,7 @@ Te dan esta tabla plana, tal cual llega de un export de Excel de ventas:
 
 ---
 
-## 📝 Ejercicio 3 — De modelo relacional a esquema en estrella
+## Ejercicio 3 — De modelo relacional a esquema en estrella
 
 Partiendo de las tablas normalizadas del Ejercicio 2 (o de una versión similar que te propongas), queremos construir un modelo analítico para responder preguntas como:
 > *"¿Cuánto facturamos por categoría de producto y mes?"*
@@ -59,7 +59,7 @@ Partiendo de las tablas normalizadas del Ejercicio 2 (o de una versión similar 
 
 ---
 
-## 📝 Ejercicio 4 — Claves naturales vs. claves subrogadas
+## Ejercicio 4 — Claves naturales vs. claves subrogadas
 
 Retomando la dimensión de cliente del ejercicio anterior:
 
@@ -70,7 +70,7 @@ Retomando la dimensión de cliente del ejercicio anterior:
 
 ---
 
-## 📝 Ejercicio 5 — Dimensiones cambiantes (SCD)
+## Ejercicio 5 — Dimensiones cambiantes (SCD)
 
 Un cliente se muda de Madrid a Barcelona. Tu dimensión de clientes tiene una fila por cliente con su ciudad actual.
 
@@ -82,7 +82,7 @@ Un cliente se muda de Madrid a Barcelona. Tu dimensión de clientes tiene una fi
 
 ---
 
-## 🏆 Reto final (opcional)
+## Reto final (opcional)
 
 Diseña el **modelo en estrella completo** para la academia de idiomas del Ejercicio 1, pero ahora pensando en analítica: queremos poder responder:
 > *"¿Cuántos alumnos se matriculan por mes, por profesor y por tipo de curso?"*
